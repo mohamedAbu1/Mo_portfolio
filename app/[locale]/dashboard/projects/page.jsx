@@ -14,7 +14,7 @@ const services = [
 ];
 const technologyOptions = [
   "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Nuxt.js", "Angular", "Svelte", "Astro",
-  "Node.js", "Express.js", "NestJS", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby on Rails", "Java", "Spring Boot",
+  "Node.js", "Express.js", "NestJS", "Python", "Django", "Flask", "PHP", "WordPress", "Laravel", "Ruby on Rails", "Java", "Spring Boot",
   "React Native", "Expo Go", "Flutter", "Kotlin", "Swift", "Android", "iOS",
   "Tailwind CSS", "Bootstrap", "Sass", "shadcn/ui", "Material UI", "Framer Motion",
   "MySQL", "PostgreSQL", "MongoDB", "SQLite", "Redis", "Firebase", "Prisma",
