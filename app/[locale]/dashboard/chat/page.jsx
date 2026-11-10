@@ -40,13 +40,21 @@ export default function AdminChatPage() {
     const refresh = async () => {
       await loadConversations();
       if (selected?.id) {
-        const response = await fetch(`/api/admin/chat?conversationId=${selected.id}`, { cache: "no-store" });
+        const response = await fetch(`/api/admin/chat?conversationId=${selected.id}`);
         const payload = await response.json();
         if (response.ok) setMessages(payload.data || []);
       }
     };
-    const timer = window.setInterval(refresh, 4000);
-    return () => window.clearInterval(timer);
+    const onFocus = () => refresh().catch(() => {});
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") onFocus();
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [status, session, selected?.id]);
 
   async function sendReply(event) {

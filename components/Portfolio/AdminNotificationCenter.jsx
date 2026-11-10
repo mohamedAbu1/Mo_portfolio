@@ -3,15 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FaBell, FaComments, FaHeart, FaMessage, FaXmark } from "react-icons/fa6";
-import { notifyBrowser, requestBrowserNotifications } from "@/lib/browserNotifications";
+import { notifyBrowser } from "@/lib/browserNotifications";
 
 export default function AdminNotificationCenter({ stats }) {
   const [open, setOpen] = useState(null);
   const [data, setData] = useState({ messages: [], comments: [], likes: [] });
   const [loading, setLoading] = useState(false);
   const rootRef = useRef(null);
+  const loadingRef = useRef(false);
   const previousCounts = useRef({ messages: 0, activity: 0 });
-  const [activitySeenAt, setActivitySeenAt] = useState(null);
+  const activitySeenRef = useRef(null);
   const activitySeenKey = "admin-activity-seen-at";
 
   useEffect(() => {
@@ -21,6 +22,8 @@ export default function AdminNotificationCenter({ stats }) {
   }, []);
 
   const load = useCallback(async () => {
+    if (loadingRef.current) return;
+    loadingRef.current = true;
     setLoading(true);
     try {
       const [messages, comments, likes] = await Promise.all([
@@ -28,7 +31,7 @@ export default function AdminNotificationCenter({ stats }) {
         fetch("/api/admin/comments").then((r) => r.json()),
         fetch("/api/admin/likes").then((r) => r.json()),
       ]);
-      const seenAt = activitySeenAt || window.localStorage.getItem(activitySeenKey);
+      const seenAt = activitySeenRef.current || window.localStorage.getItem(activitySeenKey);
       const next = { messages: messages.data || [], comments: (comments.data || []).filter((item) => item.status === "pending"), likes: (likes.data || []).filter((item) => !seenAt || new Date(item.created_at) > new Date(seenAt)) };
       const nextMessages = next.messages.reduce((total, item) => total + Number(item.unread_count || 0), 0);
       const nextActivity = next.comments.length + next.likes.length;
@@ -36,21 +39,30 @@ export default function AdminNotificationCenter({ stats }) {
       if (previousCounts.current.activity && nextActivity > previousCounts.current.activity) notifyBrowser("New portfolio activity", { body: "A new comment or like needs your attention.", tag: "admin-activity" });
       previousCounts.current = { messages: nextMessages, activity: nextActivity };
       setData(next);
-    } finally { setLoading(false); }
-  }, [activitySeenAt]);
+    } finally {
+      loadingRef.current = false;
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    setActivitySeenAt(window.localStorage.getItem(activitySeenKey));
-    requestBrowserNotifications().catch(() => {});
+    activitySeenRef.current = window.localStorage.getItem(activitySeenKey);
     load();
-    const timer = window.setInterval(load, 5000);
-    return () => window.clearInterval(timer);
+    const refresh = () => {
+      if (document.visibilityState === "visible") load();
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, [load]);
 
   function markActivitySeen() {
     const seenAt = new Date().toISOString();
     window.localStorage.setItem(activitySeenKey, seenAt);
-    setActivitySeenAt(seenAt);
+    activitySeenRef.current = seenAt;
     setData((current) => ({ ...current, likes: [] }));
   }
 

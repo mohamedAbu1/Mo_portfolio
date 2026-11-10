@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { FaMoon, FaGift, FaStar, FaWandMagicSparkles, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { getSeasonForDate, getSeasonOverride, mergeSeasonalThemes } from "@/constants/seasonalThemes";
 import MemorialPrayer from "@/components/Portfolio/MemorialPrayer";
+import { loadSeasonalThemes } from "@/lib/seasonal-client";
 
 export default function SeasonalShowcase() {
   const { t } = useTranslation();
@@ -15,9 +16,7 @@ export default function SeasonalShowcase() {
     const onSeasonChange = (event) => setSeasonCode(event.detail || "default");
     window.addEventListener("seasonchange", onSeasonChange);
     setSeasonCode(document.body.dataset.season || getSeasonOverride() || "default");
-    fetch("/api/seasonal", { cache: "no-store" }).then((response) => response.json()).then((payload) => {
-      setThemes(mergeSeasonalThemes(payload.data));
-    }).catch(() => {});
+    loadSeasonalThemes().then((data) => setThemes(mergeSeasonalThemes(data))).catch(() => {});
     return () => window.removeEventListener("seasonchange", onSeasonChange);
   }, []);
 
