@@ -17,8 +17,12 @@ export const SEASON_LABELS = {
 };
 
 export function mergeSeasonalThemes(remoteThemes) {
-  const remote = Array.isArray(remoteThemes) ? remoteThemes : [];
-  return SEASONAL_THEMES.map((fallback) => ({ ...fallback, ...remote.find((theme) => theme.theme_code === fallback.theme_code) })).concat(
+  const hasRemoteThemes = Array.isArray(remoteThemes);
+  const remote = hasRemoteThemes ? remoteThemes : [];
+  return SEASONAL_THEMES.map((fallback) => ({
+    ...fallback,
+    ...(remote.find((theme) => theme.theme_code === fallback.theme_code) || (hasRemoteThemes ? { enabled: false } : {})),
+  })).concat(
     remote.filter((theme) => !SEASONAL_THEMES.some((fallback) => fallback.theme_code === theme.theme_code)),
   );
 }
@@ -49,7 +53,13 @@ export function getSeasonForDate(themes, date = new Date()) {
 export function getSeasonOverride() {
   if (typeof window === "undefined") return null;
   const match = window.location.search.match(/[?&]season=([^&]+)/);
-  const value = match ? decodeURIComponent(match[1]) : null;
+  const value = match ? decodeURIComponent(match[1]) : window.localStorage.getItem("seasonal-theme-preference");
   return value && (value === "default" || SEASONAL_THEMES.some((theme) => theme.theme_code === value)) ? value : null;
+}
+
+export function setSeasonOverride(value) {
+  if (typeof window === "undefined") return;
+  if (value === "default") window.localStorage.setItem("seasonal-theme-preference", "default");
+  else window.localStorage.removeItem("seasonal-theme-preference");
 }
 

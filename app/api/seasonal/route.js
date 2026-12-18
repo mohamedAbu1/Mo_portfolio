@@ -7,13 +7,13 @@ globalThis.__codeifySeasonalCache = seasonalCache;
 const SEASONAL_CACHE_TTL = 5 * 60 * 1000;
 
 async function loadSeasonalThemes() {
-  const rows = await query("SELECT theme_code,enabled,headline,message,start_date,end_date,accent,background FROM seasonal_themes WHERE enabled=TRUE ORDER BY id ASC");
+  const rows = await query("SELECT theme_code,enabled,headline,message,start_date,end_date,accent,background FROM seasonal_themes ORDER BY id ASC");
   return rows;
 }
 
 function seasonalResponse(data) {
   const response = NextResponse.json({ data });
-  response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=900");
+  response.headers.set("Cache-Control", "no-store");
   return response;
 }
 

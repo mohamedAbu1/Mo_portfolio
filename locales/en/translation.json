@@ -35,7 +35,8 @@
     "newYear": "New Year",
     "valentines": "Valentine's Day",
     "mothersDay": "Mother's Day",
-    "explore": "Explore the work"
+    "explore": "Explore the work",
+    "reset": "Return to normal mode"
   },
   "work": {
     "eyebrow": "01 / selected work",
