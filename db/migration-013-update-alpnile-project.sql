@@ -24,7 +24,8 @@ SET title = 'alpnile',
     public_title = 'alpnile',
     public_client_label = 'Mahmoud Shehata',
     status = 'delivered',
-    is_sold = TRUE
+    is_sold = TRUE,
+    live_url = 'https://alpnile.com/'
 WHERE id = @alpnile_deliverable_id
   AND engagement_id = @alpnile_engagement_id;
 
