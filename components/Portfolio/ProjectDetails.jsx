@@ -19,6 +19,7 @@ import {
 } from "react-icons/fa6";
 import ProjectEngagement from "@/components/Portfolio/ProjectEngagementProfessional";
 import ProjectImageSlider from "@/components/Portfolio/ProjectImageSlider";
+import { DesktopDownloadList } from "@/components/Portfolio/DesktopDownloads";
 import CodeAtmosphere from "@/components/Portfolio/CodeAtmosphere";
 
 const galleryLabelKeys = [
@@ -160,6 +161,8 @@ export default function ProjectDetails() {
           <div className="aside-note"><FaShieldHalved /><p>{t("caseStudy.privacy", { defaultValue: "Client identity and private business details are intentionally excluded from this public case study." })}</p></div>
         </aside>
       </section>
+
+      {p.downloads?.length > 0 && <section className="desktop-downloads-details"><div><p className="eyebrow">04 / {t("downloads.eyebrow", { defaultValue: "desktop releases" })}</p><h3>{t("downloads.detailsTitle", { defaultValue: "Download this desktop app." })}</h3><p className="connected-copy">{t("downloads.detailsDescription", { defaultValue: "Choose the build for your operating system and download the latest release." })}</p></div><DesktopDownloadList project={p} /></section>}
 
       {p.connectedDeliverables?.length > 0 && <section className="connected-deliverables"><div><p className="eyebrow">03 / {t("caseStudy.connected", { defaultValue: "connected deliverables" })}</p><h3>{t("caseStudy.connectedTitle", { defaultValue: "One product, multiple touchpoints." })}</h3><p className="connected-copy">{t("caseStudy.connectedCopy", { defaultValue: "This project is presented as separate deliverables so you can quickly understand what you need: website, mobile application, dashboard, or a complete connected product." })}</p></div><div className="connected-list">{p.connectedDeliverables.map((item) => <article key={item.title}><div><span className="connected-service">{t(`caseStudy.services.${item.serviceCode}`, { defaultValue: item.service })}</span><h4>{item.title}</h4><div className="details-tech-list">{item.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></div><div className="connected-side"><span>{item.statusKey === "delivered" ? t("caseStudy.deliveredStatus", { defaultValue: "Delivered · Sold" }) : t("caseStudy.inProgress", { defaultValue: "In progress" })}</span><Link className="quote-link" href={`/${locale}#contact`}>{t("caseStudy.quote", { defaultValue: "Request a quote" })} <FaArrowUpRightFromSquare /></Link><a href={item.url} target="_blank" rel="noreferrer">{t("caseStudy.openBuild", { defaultValue: "Open build" })} <FaArrowUpRightFromSquare /></a></div></article>)}</div></section>}
 

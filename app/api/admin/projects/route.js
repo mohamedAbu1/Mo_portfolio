@@ -9,8 +9,9 @@ const unique = (values) => [...new Set(values.filter(Boolean))];
 
 async function attachDetails(deliverable) {
   const files = await query("SELECT id,file_type,file_url,is_public,alt_text,sort_order FROM deliverable_files WHERE deliverable_id=? ORDER BY sort_order ASC,id ASC", [deliverable.id]);
+  const downloads = await query("SELECT id,name,platform,version,file_name,file_url,file_size,checksum,is_public,sort_order FROM desktop_downloads WHERE deliverable_id=? ORDER BY sort_order ASC,id ASC", [deliverable.id]);
   const technologies = await query("SELECT t.name FROM technologies t JOIN deliverable_technologies dt ON dt.technology_id=t.id WHERE dt.deliverable_id=? ORDER BY t.name ASC", [deliverable.id]);
-  return { ...deliverable, files, technologies: technologies.map((item) => item.name) };
+  return { ...deliverable, files, downloads, technologies: technologies.map((item) => item.name) };
 }
 
 async function saveDeliverable(dbQuery, engagementId, item, existingId = null) {
@@ -50,6 +51,28 @@ async function saveDeliverable(dbQuery, engagementId, item, existingId = null) {
     await dbQuery("INSERT INTO deliverable_files(deliverable_id,file_type,file_url,is_public,sort_order) VALUES(?,?,?,?,?)", [deliverableId, "image", url, item.visibility === "public", Number(count[0].total)]);
     knownFiles.add(url);
   }
+  if (Array.isArray(item.downloads)) {
+    await dbQuery("DELETE FROM desktop_downloads WHERE deliverable_id=?", [deliverableId]);
+    let sortOrder = 0;
+    for (const download of item.downloads.slice(0, 20)) {
+      const fileUrl = clean(download.fileUrl || download.url);
+      if (!fileUrl) continue;
+      const parsedSize = Number(download.fileSize);
+      const fileSize = Number.isFinite(parsedSize) && parsedSize >= 0 ? Math.floor(parsedSize) : null;
+      await dbQuery("INSERT INTO desktop_downloads(deliverable_id,name,platform,version,file_name,file_url,file_size,checksum,is_public,sort_order) VALUES(?,?,?,?,?,?,?,?,?,?)", [
+        deliverableId,
+        String(download.name || download.fileName || "Desktop build").trim().slice(0, 160),
+        String(download.platform || "Windows").trim().slice(0, 40),
+        clean(download.version)?.slice(0, 40) || null,
+        clean(download.fileName)?.slice(0, 255) || null,
+        fileUrl,
+        fileSize,
+        clean(download.checksum)?.slice(0, 128) || null,
+        visibility === "public",
+        sortOrder++,
+      ]);
+    }
+  }
   const technologyNames = String(item.technologies || "").split(",").map((name) => name.trim()).filter(Boolean);
   if (existingId) await dbQuery("DELETE FROM deliverable_technologies WHERE deliverable_id=?", [deliverableId]);
   for (const name of technologyNames) {
@@ -88,7 +111,7 @@ export async function POST(req) {
     const title = String(body.title || "").trim();
     const items = Array.isArray(body.deliverables) ? body.deliverables : [];
     if (title.length < 2 || !items.length) return NextResponse.json({ error: "Title and at least one deliverable are required" }, { status: 400 });
-    const validServices = new Set(["website", "android_app", "ios_app", "cv", "cover_letter"]);
+    const validServices = new Set(["website", "desktop_app", "android_app", "ios_app", "cv", "cover_letter"]);
     if (items.some((item) => !validServices.has(item.serviceCode))) return NextResponse.json({ error: "One or more services are invalid" }, { status: 400 });
     const created = await withTransaction(async (dbQuery) => {
       const clientId = await findClient(body, dbQuery);
@@ -113,7 +136,7 @@ export async function PUT(req) {
     const title = String(body.title || "").trim();
     const items = Array.isArray(body.deliverables) ? body.deliverables : [];
     if (!engagementId || title.length < 2 || !items.length) return NextResponse.json({ error: "Project, title and at least one deliverable are required" }, { status: 400 });
-    const validServices = new Set(["website", "android_app", "ios_app", "cv", "cover_letter"]);
+    const validServices = new Set(["website", "desktop_app", "android_app", "ios_app", "cv", "cover_letter"]);
     if (items.some((item) => !validServices.has(item.serviceCode))) return NextResponse.json({ error: "One or more services are invalid" }, { status: 400 });
     await withTransaction(async (dbQuery) => {
       const existing = await dbQuery("SELECT id,client_id FROM engagements WHERE id=? LIMIT 1", [engagementId]);

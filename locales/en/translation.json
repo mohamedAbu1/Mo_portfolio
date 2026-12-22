@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "work": "Work",
+    "downloads": "Downloads",
     "stack": "Stack",
     "about": "About",
     "contact": "Contact",
@@ -394,7 +395,7 @@
     },
     "app": "Open app build",
     "availability": { "available": "Available for sale", "sold": "Sold" },
-    "services": { "website": "Website", "android_app": "Android application", "ios_app": "iOS application", "cv": "CV / Resume", "cover_letter": "Cover letter" },
+    "services": { "website": "Website", "desktop_app": "Desktop application", "android_app": "Android application", "ios_app": "iOS application", "cv": "CV / Resume", "cover_letter": "Cover letter" },
     "fallback": { "digitalProduct": "Digital product", "customSolution": "Custom solution" },
     "slider": {
       "live": "LIVE CASE STUDY",
@@ -412,6 +413,19 @@
     "gallery": {
       "home": "Home experience", "homeAlternate": "Home experience — alternate", "about": "About page", "contact": "Contact page", "signUp": "Sign up flow", "signUpDark": "Sign up — dark theme", "signUpLight": "Sign up — light theme", "login": "Login flow", "loginLight": "Login — light theme", "loginDark": "Login — dark theme", "tripDetail": "Trip detail page", "tripPlanning": "Trip planning section", "tripsHorizontal": "Trips catalog — horizontal", "tripsGrid": "Trips catalog — grid", "admin": "Admin workspace", "notifications": "Notifications", "messages": "Messages", "homeMobile": "Home experience — mobile", "adminMobile": "Admin workspace — mobile", "tripDetailMobile": "Trip detail — mobile", "contactMobile": "Contact page — mobile", "aboutMobile": "About page — mobile", "aboutDark": "About page — dark theme", "aboutLight": "About page — light theme", "contactDark": "Contact page — dark theme", "contactLight": "Contact page — light theme", "marketHomeDark": "Storefront — dark theme", "marketHomeLight": "Storefront — light theme", "marketVegetables": "Vegetables category", "marketDairy": "Dairy category", "marketDrinks": "Drinks category", "marketLogin": "Account login", "androidHomeDark": "Android home — dark theme", "androidHomeLight": "Android home — light theme", "androidCategories": "Android categories", "androidTripDetails": "Android trip details", "androidLoginDark": "Android login — dark theme", "androidLoginLight": "Android login — light theme", "androidRegistration": "Android registration", "androidAboutDark": "Android about — dark theme", "androidAboutLight": "Android about — light theme", "androidContactDark": "Android contact — dark theme", "androidContactLight": "Android contact — light theme", "resumeConcept": "Resume concept {{number}}", "interfaceScreen": "Interface screen {{number}}"
     }
+  },
+  "downloads": {
+    "eyebrow": "05 / desktop releases",
+    "title": "Download my desktop apps.",
+    "description": "Installers and release builds for desktop products I have created.",
+    "available": "Available release",
+    "desktopBuild": "Desktop build",
+    "platform": "Desktop",
+    "version": "v{{version}}",
+    "download": "Download",
+    "details": "View project details",
+    "detailsTitle": "Download this desktop app.",
+    "detailsDescription": "Choose the build for your operating system and download the latest release."
   },
   "services": {
     "eyebrow": "02 / services",

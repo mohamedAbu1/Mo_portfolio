@@ -2,6 +2,7 @@
   "nav": {
     "home": "الرئيسية",
     "work": "أعمالي",
+    "downloads": "التنزيلات",
     "stack": "التقنيات",
     "about": "نبذة عني",
     "contact": "تواصل معي",
@@ -458,7 +459,7 @@
     },
   "app": "فتح نسخة التطبيق",
   "availability": { "available": "متاح للبيع", "sold": "تم البيع" },
-  "services": { "website": "موقع إلكتروني", "android_app": "تطبيق أندرويد", "ios_app": "تطبيق iOS", "cv": "سيرة ذاتية", "cover_letter": "خطاب تعريفي" },
+  "services": { "website": "موقع إلكتروني", "desktop_app": "تطبيق سطح مكتب", "android_app": "تطبيق أندرويد", "ios_app": "تطبيق iOS", "cv": "سيرة ذاتية", "cover_letter": "خطاب تعريفي" },
   "fallback": { "digitalProduct": "منتج رقمي", "customSolution": "حل مخصص" },
   "slider": {
     "live": "دراسة حالة مباشرة",
@@ -476,6 +477,19 @@
   "gallery": {
     "home": "واجهة الصفحة الرئيسية", "homeAlternate": "واجهة الصفحة الرئيسية — بديلة", "about": "صفحة من نحن", "contact": "صفحة التواصل", "signUp": "مسار إنشاء الحساب", "signUpDark": "إنشاء الحساب — الوضع الداكن", "signUpLight": "إنشاء الحساب — الوضع الفاتح", "login": "مسار تسجيل الدخول", "loginLight": "تسجيل الدخول — الوضع الفاتح", "loginDark": "تسجيل الدخول — الوضع الداكن", "tripDetail": "صفحة تفاصيل الرحلة", "tripPlanning": "قسم تخطيط الرحلة", "tripsHorizontal": "كتالوج الرحلات — أفقي", "tripsGrid": "كتالوج الرحلات — شبكي", "admin": "مساحة الإدارة", "notifications": "الإشعارات", "messages": "الرسائل", "homeMobile": "واجهة الصفحة الرئيسية — هاتف", "adminMobile": "مساحة الإدارة — هاتف", "tripDetailMobile": "تفاصيل الرحلة — هاتف", "contactMobile": "صفحة التواصل — هاتف", "aboutMobile": "صفحة من نحن — هاتف", "aboutDark": "صفحة من نحن — الوضع الداكن", "aboutLight": "صفحة من نحن — الوضع الفاتح", "contactDark": "صفحة التواصل — الوضع الداكن", "contactLight": "صفحة التواصل — الوضع الفاتح", "marketHomeDark": "واجهة المتجر — الوضع الداكن", "marketHomeLight": "واجهة المتجر — الوضع الفاتح", "marketVegetables": "قسم الخضروات", "marketDairy": "قسم الألبان", "marketDrinks": "قسم المشروبات", "marketLogin": "تسجيل دخول الحساب", "androidHomeDark": "واجهة أندرويد — الوضع الداكن", "androidHomeLight": "واجهة أندرويد — الوضع الفاتح", "androidCategories": "تصنيفات أندرويد", "androidTripDetails": "تفاصيل الرحلة لأندرويد", "androidLoginDark": "تسجيل دخول أندرويد — داكن", "androidLoginLight": "تسجيل دخول أندرويد — فاتح", "androidRegistration": "تسجيل أندرويد", "androidAboutDark": "من نحن لأندرويد — داكن", "androidAboutLight": "من نحن لأندرويد — فاتح", "androidContactDark": "التواصل لأندرويد — داكن", "androidContactLight": "التواصل لأندرويد — فاتح", "resumeConcept": "تصميم سيرة ذاتية {{number}}", "interfaceScreen": "واجهة رقم {{number}}"
   }
+  },
+  "downloads": {
+    "eyebrow": "05 / إصدارات سطح المكتب",
+    "title": "حمّل تطبيقات سطح المكتب.",
+    "description": "ملفات تثبيت وإصدارات للتطبيقات التي أنشأتها لسطح المكتب.",
+    "available": "إصدار متاح",
+    "desktopBuild": "نسخة سطح المكتب",
+    "platform": "سطح المكتب",
+    "version": "الإصدار {{version}}",
+    "download": "تنزيل",
+    "details": "عرض تفاصيل المشروع",
+    "detailsTitle": "تنزيل تطبيق سطح المكتب.",
+    "detailsDescription": "اختر النسخة المناسبة لنظام التشغيل لديك ونزّل أحدث إصدار."
   },
   "services": {
     "eyebrow": "02 / الخدمات",

@@ -32,7 +32,7 @@ async function loadPortfolio() {
       if (!projects.has(row.engagement_id)) projects.set(row.engagement_id, {
         id: `db-${row.engagement_id}`, engagementId: row.engagement_id, projectTitle: row.public_title || row.engagement_title, projectSummary: row.public_description || row.engagement_description,
         date: row.created_at ? new Date(row.created_at).getFullYear().toString() : "", category: [], solutionType: "",
-        platforms: [], technologies: [], features: [], connectedDeliverables: [], imgPaths: [], liveUrl: "", githubUrl: "", appUrl: "",
+        platforms: [], technologies: [], features: [], connectedDeliverables: [], downloads: [], imgPaths: [], liveUrl: "", githubUrl: "", appUrl: "",
         price: row.price, currency: row.currency || "USD", isSold: Boolean(row.is_sold), availabilityKey: row.is_sold ? "sold" : "available",
         projectKey: slugify(row.engagement_title),
       });
@@ -44,7 +44,7 @@ async function loadPortfolio() {
       if (!project.appUrl && row.android_url) project.appUrl = row.android_url;
       if (!project.category.includes(row.service_name)) project.category.push(row.service_name);
       project.platforms.push({ name: row.service_name, code: row.service_code, detail: row.public_description || row.title });
-      const connectedDeliverable = { id: row.deliverable_id, title, service: row.service_name, serviceCode: row.service_code, statusKey: row.status, url: row.live_url || row.source_url || row.android_url || row.ios_url || "", technologies: [], imgPaths: row.cover_image_url ? [row.cover_image_url] : [] };
+      const connectedDeliverable = { id: row.deliverable_id, title, service: row.service_name, serviceCode: row.service_code, statusKey: row.status, url: row.live_url || row.source_url || row.android_url || row.ios_url || "", technologies: [], imgPaths: row.cover_image_url ? [row.cover_image_url] : [], downloads: [] };
       project.connectedDeliverables.push(connectedDeliverable);
       projectByDeliverable.set(String(row.deliverable_id), project);
       connectedByDeliverable.set(String(row.deliverable_id), connectedDeliverable);
@@ -54,9 +54,10 @@ async function loadPortfolio() {
     const technologyNamesByProject = new Map([...projects.values()].map((project) => [project.engagementId, new Set()]));
     if (deliverableIds.length) {
       const placeholders = deliverableIds.map(() => "?").join(",");
-      const [technologyRows, files] = await Promise.all([
+      const [technologyRows, files, downloadRows] = await Promise.all([
         query(`SELECT dt.deliverable_id, t.name FROM technologies t JOIN deliverable_technologies dt ON dt.technology_id=t.id WHERE dt.deliverable_id IN (${placeholders}) ORDER BY t.name ASC`, deliverableIds),
         query(`SELECT deliverable_id, file_url FROM deliverable_files WHERE deliverable_id IN (${placeholders}) AND file_type='image' AND is_public=TRUE ORDER BY sort_order ASC,id ASC`, deliverableIds),
+        query(`SELECT id, deliverable_id, name, platform, version, file_name, file_url, file_size, checksum FROM desktop_downloads WHERE deliverable_id IN (${placeholders}) AND is_public=TRUE ORDER BY sort_order ASC,id ASC`, deliverableIds),
       ]);
       technologyRows.forEach((item) => {
         const project = projectByDeliverable.get(String(item.deliverable_id));
@@ -67,6 +68,22 @@ async function loadPortfolio() {
         const connected = connectedByDeliverable.get(String(file.deliverable_id));
         if (connected && !connected.imgPaths.includes(file.file_url)) connected.imgPaths.push(file.file_url);
         if (project && !project.imgPaths.includes(file.file_url)) project.imgPaths.push(file.file_url);
+      });
+      downloadRows.forEach((download) => {
+        const project = projectByDeliverable.get(String(download.deliverable_id));
+        const connected = connectedByDeliverable.get(String(download.deliverable_id));
+        const item = {
+          id: download.id,
+          name: download.name,
+          platform: download.platform,
+          version: download.version,
+          fileName: download.file_name,
+          fileSize: download.file_size,
+          checksum: download.checksum,
+          url: download.file_url,
+        };
+        if (connected) connected.downloads.push(item);
+        if (project) project.downloads.push(item);
       });
     }
 
@@ -79,7 +96,10 @@ async function loadPortfolio() {
     const data = await Promise.all([...projects.values()].map(async (project) => {
       const availableImages = (await Promise.all(project.imgPaths.map(async (value) => ({ value, exists: await mediaExists(value) })))).filter((item) => item.exists).map((item) => mediaUrl(item.value));
       const connectedDeliverables = await Promise.all(project.connectedDeliverables.map(async (item) => ({ ...item, imgPaths: (await Promise.all(item.imgPaths.map(async (value) => ({ value, exists: await mediaExists(value) })))).filter((image) => image.exists).map((image) => mediaUrl(image.value)) })));
-      return { ...project, imgPaths: availableImages, connectedDeliverables };
+      const normalizeDownloads = async (items) => (await Promise.all((items || []).map(async (item) => ({ ...item, exists: await mediaExists(item.url) })))).filter((item) => item.exists).map((item) => ({ id: item.id, name: item.name, platform: item.platform, version: item.version, fileName: item.fileName, fileSize: item.fileSize, checksum: item.checksum, url: mediaUrl(item.url) }));
+      const downloads = await normalizeDownloads(project.downloads);
+      const connectedWithDownloads = await Promise.all(connectedDeliverables.map(async (item) => ({ ...item, downloads: await normalizeDownloads(item.downloads) })));
+      return { ...project, imgPaths: availableImages, downloads, connectedDeliverables: connectedWithDownloads };
     }));
     return data;
   } catch (error) {
