@@ -1,0 +1,5 @@
+.pwa-install-wrap{position:relative;display:inline-flex;align-items:center}
+.pwa-install-button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:8px 11px;font:700 .68rem monospace;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.pwa-install-button:hover{background:var(--accent);color:#07110d}
+.pwa-install-hint{position:absolute;z-index:20;top:calc(100% + 10px);inset-inline-end:0;width:230px;padding:11px 13px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:.76rem;line-height:1.5;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+@media(max-width:800px){.pwa-install-button{padding:8px}.pwa-install-button span{display:none}.pwa-install-hint{inset-inline-end:-90px}}

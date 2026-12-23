@@ -3,6 +3,7 @@
     "home": "Home",
     "work": "Work",
     "downloads": "Downloads",
+    "pwaInstall": "Install app",
     "stack": "Stack",
     "about": "About",
     "contact": "Contact",
@@ -12,6 +13,10 @@
     "theme": "Toggle theme",
     "services": "Services",
     "skipToContent": "Skip to content"
+  },
+  "pwa": {
+    "install": "Install app",
+    "iosHint": "In Safari, tap Share, then Add to Home Screen."
   },
   "hero": {
     "available": "Available for selected projects",

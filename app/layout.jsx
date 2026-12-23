@@ -12,6 +12,7 @@ export const metadata = {
   },
   description: "codeify creates reliable websites, mobile apps, and professional digital experiences for people and businesses.",
   applicationName: "codeify",
+  manifest: "/manifest.webmanifest",
   keywords: ["codeify", "full-stack developer", "web developer", "Next.js developer", "React developer", "mobile app developer", "Egypt developer"],
   authors: [{ name: "Mohamed Abu", url: siteUrl }],
   creator: "codeify",
@@ -47,11 +48,23 @@ export const metadata = {
     shortcut: "/images/mohamed-abu-logo.png",
     apple: "/images/mohamed-abu-logo.png",
   },
+  appleWebApp: {
+    capable: true,
+    title: "codeify",
+    statusBarStyle: "black-translucent",
+  },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0b0e12",
 };
 
 const structuredData = {
