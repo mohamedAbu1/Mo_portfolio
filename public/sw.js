@@ -3,7 +3,7 @@
 const VERSION = "codeify-pwa-v1";
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
-const APP_SHELL = ["/offline.html", "/icons/icon-192.svg", "/icons/icon-512.svg", "/manifest.webmanifest"];
+const APP_SHELL = ["/offline.html", "/icons/icon-192.svg", "/icons/icon-512.svg", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(STATIC_CACHE).then((cache) => cache.addAll(APP_SHELL)).catch(() => undefined));

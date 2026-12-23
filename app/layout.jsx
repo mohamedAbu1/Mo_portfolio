@@ -12,7 +12,7 @@ export const metadata = {
   },
   description: "codeify creates reliable websites, mobile apps, and professional digital experiences for people and businesses.",
   applicationName: "codeify",
-  manifest: "/manifest.webmanifest",
+  manifest: "/manifest.json",
   keywords: ["codeify", "full-stack developer", "web developer", "Next.js developer", "React developer", "mobile app developer", "Egypt developer"],
   authors: [{ name: "Mohamed Abu", url: siteUrl }],
   creator: "codeify",
