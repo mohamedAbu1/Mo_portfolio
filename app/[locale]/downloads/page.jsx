@@ -1,12 +1,1 @@
-import DigitalProductsSection from "@/components/Portfolio/DigitalProductsSection";
-import PortfolioSiteFrame from "@/components/Portfolio/PortfolioSiteFrame";
-
-export default function DownloadsPage({ params }) {
-  const locale = params?.locale || "en";
-
-  return (
-    <PortfolioSiteFrame locale={locale}>
-      <DigitalProductsSection locale={locale} />
-    </PortfolioSiteFrame>
-  );
-}
+import DigitalProductsSection from "@/components/Portfolio/DigitalProductsSection"; import PortfolioSiteFrame from "@/components/Portfolio/PortfolioSiteFrame.jsx/PortfolioSiteFrame.jsx"; export default function DownloadsPage({ params }) { const locale = params?.locale || "en"; return ( <PortfolioSiteFrame locale={locale}> <DigitalProductsSection locale={locale} /> </PortfolioSiteFrame> ); }
