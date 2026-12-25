@@ -1,11 +1,12 @@
 import DigitalProductsSection from "@/components/Portfolio/DigitalProductsSection";
+import PortfolioSiteFrame from "@/components/Portfolio/PortfolioSiteFrame";
 
 export default function DownloadsPage({ params }) {
   const locale = params?.locale || "en";
 
   return (
-    <main className="portfolio-shell dark">
+    <PortfolioSiteFrame locale={locale}>
       <DigitalProductsSection locale={locale} />
-    </main>
+    </PortfolioSiteFrame>
   );
 }
