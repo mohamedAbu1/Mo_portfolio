@@ -43,7 +43,7 @@ export default function DesktopAppsSection({ projects = [], locale = "en" }) {
   const apps = projects.filter((project) => project.downloads?.some((download) => download?.url));
   if (!apps.length) return null;
 
-  return <section id="downloads" className="section-block desktop-apps-section">
+  return <section id="desktop-releases" className="section-block desktop-apps-section">
     <div className="section-heading desktop-apps-heading">
       <div><p className="eyebrow">{t("downloads.eyebrow", { defaultValue: "05 / desktop releases" })}</p><h2>{t("downloads.title", { defaultValue: "Download my desktop apps." })}</h2></div>
       <p>{t("downloads.description", { defaultValue: "Installers and release builds for desktop products I have created." })}</p>
