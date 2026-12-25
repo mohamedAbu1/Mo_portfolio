@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { FaArrowLeft, FaArrowUpRightFromSquare, FaCheck, FaCode, FaEnvelope, FaKey, FaLock, FaWhatsapp } from "react-icons/fa6";
 import ProjectGallery from "@/components/Portfolio/ProjectGallery";
+import PortfolioSiteFrame from "@/components/Portfolio/PortfolioSiteFrame";
 
 const products = {
   "haramain-next": { title: { en: "Haramain Journey — Next.js Frontend", ar: "Haramain Journey — واجهة Next.js" }, category: { en: "Next.js / React", ar: "Next.js / React" }, description: { en: "A premium RTL frontend for Umrah and Hajj agencies with packages, trip details, booking flow, guide pages and account screens ready for any backend.", ar: "واجهة RTL فاخرة لوكالات العمرة والحج تشمل الباقات وتفاصيل الرحلات والحجز ودليل الرحلة وحساب المستخدم، جاهزة للربط مع أي Backend." }, highlights: { en: "Designed for religious travel companies that need a polished booking experience before connecting their own API.", ar: "مصمم لشركات السفر الديني التي تريد تجربة حجز احترافية قبل ربط الـ API الخاص بها." }, includes: { en: ["Next.js source code", "Responsive RTL pages", "Package and trip details", "Booking flow UI", "API-ready structure", "Setup documentation"], ar: ["كود Next.js كامل", "صفحات RTL متجاوبة", "تفاصيل الباقات والرحلات", "واجهة مسار الحجز", "هيكل جاهز للـ API", "دليل تشغيل وتخصيص"] }, tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"], price: "$59", oldPrice: "$79", image: "/uploads/projects/basttet-travel/01-home-desktop-4k.jpg" },
@@ -32,7 +33,7 @@ export default function ProjectDetailsPage({ params }) {
   const emailHref = "mailto:mohamedmed33mil@mohamedabudeveloper.com?subject=" + encodeURIComponent(text.subject + " — " + title);
   const catalogHref = "/" + locale + "/downloads";
   const previewHref = "#preview";
-  return <main className="portfolio-shell dark">
+  return <PortfolioSiteFrame locale={locale}>
     <section className="section-block" dir={isArabic ? "rtl" : "ltr"}>
       <a className="button ghost" href={catalogHref}><FaArrowLeft />{text.back}</a>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 28, alignItems: "stretch", marginTop: 24 }}>
@@ -50,5 +51,5 @@ export default function ProjectDetailsPage({ params }) {
         <article style={{ border: "1px solid rgba(156,242,195,.16)", borderRadius: 24, padding: 26, background: "linear-gradient(145deg, rgba(156,242,195,.12), rgba(19,28,31,.78))" }}><p className="eyebrow">{text.secure}</p><div style={{ display: "grid", gap: 16, marginTop: 18 }}><div><strong style={{ display: "block", marginBottom: 4 }}>{text.unique}</strong><span style={{ color: "var(--muted,#9aa6a5)", lineHeight: 1.6 }}>{text.uniqueText}</span></div><div><strong style={{ display: "block", marginBottom: 4 }}>{text.private}</strong><span style={{ color: "var(--muted,#9aa6a5)", lineHeight: 1.6 }}>{text.privateText}</span></div><div><strong style={{ display: "block", marginBottom: 4 }}>{text.support}</strong><span style={{ color: "var(--muted,#9aa6a5)", lineHeight: 1.6 }}>{text.supportText}</span></div></div></article>
       </div>
     </section>
-  </main>;
+  </PortfolioSiteFrame>;
 }
