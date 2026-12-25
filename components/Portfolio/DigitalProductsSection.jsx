@@ -1,131 +1,45 @@
 "use client";
 
-import { FaArrowUpRightFromSquare, FaCheck, FaCode, FaEnvelope, FaWhatsapp } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaCheck, FaCode, FaDownload, FaEnvelope, FaWhatsapp } from "react-icons/fa6";
+
+const driveFolder = "https://drive.google.com/drive/folders/141htQ4f-liJmOHzdblYLTpQnH3Htsnvx";
+const products = [
+  { key: "haramain-next", title: { en: "Haramain Journey — Next.js Frontend", ar: "Haramain Journey — واجهة Next.js" }, category: { en: "Next.js / React", ar: "Next.js / React" }, description: { en: "A premium RTL frontend for Umrah and Hajj agencies with packages, trip details, booking flow, guide pages and account screens ready for any backend.", ar: "واجهة RTL فاخرة لوكالات العمرة والحج تشمل الباقات وتفاصيل الرحلات والحجز ودليل الرحلة وحساب المستخدم، جاهزة للربط مع أي Backend." }, includes: { en: ["Source code", "Responsive pages", "Booking route", "API adapter", "Setup guide"], ar: ["كود المصدر", "صفحات متجاوبة", "مسار حجز تجريبي", "API adapter", "دليل التشغيل"] }, tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"], price: "$59", oldPrice: "$79", badge: { en: "Best value", ar: "الأكثر تميزاً" }, image: "/uploads/projects/basttet-travel/01-home-desktop-4k.jpg", drive: "https://drive.google.com/file/d/1TJoumQUt6kaygRUz1HBp_p8OV2X-VA7n/view?usp=drive_link" },
+  { key: "haramain-wordpress", title: { en: "Haramain Journey — WordPress Theme", ar: "Haramain Journey — قالب WordPress" }, category: { en: "WordPress", ar: "WordPress" }, description: { en: "A sell-ready WordPress theme for religious travel companies with RTL support, package content structure, booking pages and a practical customizer.", ar: "قالب WordPress جاهز للبيع لشركات السفر الديني، مع دعم RTL وهيكل للباقات وصفحات حجز وCustomizer عملي للتعديل." }, includes: { en: ["ZIP theme", "Package content type", "Customizer", "Ready pages", "Install guide"], ar: ["ملف ZIP", "هيكل للباقات", "Customizer", "صفحات جاهزة", "دليل التثبيت"] }, tags: ["WordPress", "PHP", "RTL", "Customizer"], price: "$39", oldPrice: "$49", badge: { en: "Ready to sell", ar: "جاهز للبيع" }, image: "/uploads/projects/al-waha-hotel/01-dashboard.png", drive: "https://drive.google.com/file/d/1xRN__JTSGVdn4XxhIldp70spYwyTbgLt/view?usp=drive_link" },
+  { key: "atelier", title: { en: "Atelier Fashion Store", ar: "Atelier — متجر أزياء فاخر" }, category: { en: "E-commerce UI", ar: "واجهة متجر إلكتروني" }, description: { en: "A refined storefront for fashion brands and boutiques with collection, product, bag, checkout and editorial pages.", ar: "واجهة متجر أنيقة للعلامات التجارية ومحلات الأزياء، تشمل صفحات المجموعة والمنتج والسلة والدفع والمحتوى التحريري." }, includes: { en: ["7 store pages", "Reusable components", "Cart interactions", "Preview assets", "Usage guide"], ar: ["7 صفحات متجر", "مكونات قابلة لإعادة الاستخدام", "تفاعلات السلة", "صور معاينة", "دليل الاستخدام"] }, tags: ["HTML", "CSS", "JavaScript", "Responsive"], price: "$29", oldPrice: "$39", badge: { en: "Launch price", ar: "سعر إطلاق" }, image: "/uploads/projects/malek-market/01.png", drive: "https://drive.google.com/file/d/1mdrofQ3bonJ1a40KAmbDc48-9oACLYq6/view?usp=drive_link" },
+  { key: "nile-sand", title: { en: "Nile & Sand Travel", ar: "Nile & Sand — موقع سفر وسياحة" }, category: { en: "Travel Website", ar: "موقع سفر وسياحة" }, description: { en: "A visual travel website for destinations, experiences, tours and enquiries, adaptable for Egypt or any tourism market.", ar: "موقع سفر بصري لعرض الوجهات والتجارب والبرامج السياحية والاستفسارات، قابل للتخصيص لمصر أو أي سوق سياحي." }, includes: { en: ["Homepage", "Destinations", "Experiences", "Tours", "Booking form"], ar: ["الصفحة الرئيسية", "الوجهات", "التجارب", "البرامج", "نموذج حجز"] }, tags: ["HTML", "CSS", "JavaScript", "Travel UI"], price: "$24", oldPrice: "$34", badge: { en: "Great value", ar: "قيمة ممتازة" }, image: "/uploads/projects/travilo/01-home-dark.jpeg", drive: "https://drive.google.com/file/d/1oOi6JnwW_C0MhhamISVXNGz7wmKO8tII/view?usp=drive_link" },
+  { key: "souqna", title: { en: "Souqna Store", ar: "Souqna — واجهة متجر عربية" }, category: { en: "Storefront UI", ar: "واجهة متجر" }, description: { en: "A modern Arabic storefront for local brands and everyday products, focused on product clarity, mobile browsing and a scalable checkout concept.", ar: "واجهة متجر عربية حديثة للعلامات المحلية والمنتجات اليومية، تركّز على وضوح المنتج وتجربة الجوال وCheckout قابل للتوسعة." }, includes: { en: ["Homepage", "Product cards", "Responsive layout", "Checkout concept", "Organized files"], ar: ["Homepage", "بطاقات المنتجات", "تصميم متجاوب", "تصور Checkout", "ملفات منظمة"] }, tags: ["HTML", "CSS", "JavaScript", "Arabic UI"], price: "$34", oldPrice: "$44", badge: { en: "For small stores", ar: "للمتاجر الصغيرة" }, image: "/uploads/projects/malek-market/02.png", drive: "https://drive.google.com/file/d/1H9Y6Y34i3c_tzSeUJmxcHQedlztNR7eq/view?usp=drive_link" },
+  { key: "doctor", title: { en: "Doctor Booking Dashboard", ar: "Doctor Booking — لوحة حجز عيادات" }, category: { en: "Healthcare UI", ar: "واجهة نظام طبي" }, description: { en: "A practical clinic dashboard for appointments, patient files, reports, billing and settings, structured to connect to an API.", ar: "لوحة تحكم عملية للعيادات تشمل المواعيد وملفات المرضى والتقارير والفوترة والإعدادات، منظمة للربط مع API." }, includes: { en: ["Dashboard", "Appointments", "Patient files", "Billing", "Reports"], ar: ["Dashboard", "المواعيد", "ملفات المرضى", "الفوترة", "التقارير"] }, tags: ["React", "Dashboard UI", "CSS", "API-ready"], price: "$49", oldPrice: "$69", badge: { en: "For clinics", ar: "للعيادات والشركات" }, image: "/uploads/projects/shifa-clinic/01-dashboard.png", drive: "https://drive.google.com/file/d/1wRz23FChToG2MoG8WIKD5gmsL77UtV_Z/view?usp=drive_link" }
+];
 
 const copy = {
-  en: {
-    eyebrow: "05 / digital products",
-    title: "Ready-to-launch templates.",
-    intro: "Clean, responsive products for founders and teams who want a strong starting point without rebuilding the basics.",
-    badge: "Featured template",
-    productTitle: "Atelier — Fashion Storefront",
-    productDescription: "A refined HTML, CSS and JavaScript storefront for fashion brands, boutiques and creative shops.",
-    tags: ["HTML", "CSS", "JavaScript", "Responsive"],
-    buy: "Chat on WhatsApp",
-    contact: "Ask a question",
-    included: "What is included",
-    items: ["7 ready-to-edit pages", "Responsive layout for mobile and desktop", "Catalog, search, filters, wishlist and cart interactions", "Documentation, license and support guidance"],
-    note: "Front-end template only. Backend, authentication and online payments are not included in the package.",
-    license: "Simple license",
-    licenseText: "Use it for one client or one website. Ask about an extended agency license.",
-    delivery: "Fast delivery",
-    deliveryText: "After payment confirmation, the ZIP is sent through your private Google Drive link.",
-    support: "Human support",
-    supportText: "Questions about setup or customization? Message codeify and get a clear answer.",
-    ctaTitle: "Need it installed or customized?",
-    ctaText: "I can adapt the colors, content, sections or connect the template to your backend.",
-    whatsappMessage: "Hello codeify, I would like to buy the Atelier Fashion Storefront template.",
-    paymentNote: "After confirming the order, I will send the ZIP through Google Drive. This button starts the purchase conversation on WhatsApp."
-  },
-  ar: {
-    eyebrow: "05 / المنتجات الرقمية",
-    title: "قوالب جاهزة للانطلاق.",
-    intro: "منتجات نظيفة ومتجاوبة لأصحاب المشاريع والفرق الذين يريدون أساسًا قويًا دون إعادة بناء التفاصيل من الصفر.",
-    badge: "القالب المميز",
-    productTitle: "Atelier — قالب متجر أزياء",
-    productDescription: "قالب متجر أنيق مبني بـ HTML وCSS وJavaScript للعلامات التجارية ومحلات الأزياء والمتاجر الإبداعية.",
-    tags: ["HTML", "CSS", "JavaScript", "متجاوب"],
-    buy: "تواصل عبر WhatsApp",
-    contact: "اسأل عن القالب",
-    included: "ماذا ستحصل عليه",
-    items: ["7 صفحات جاهزة للتعديل", "تصميم متجاوب للجوال والكمبيوتر", "تفاعلات المنتجات والبحث والفلاتر والمفضلة والسلة", "ملف توثيق وترخيص وإرشادات دعم"],
-    note: "القالب واجهة أمامية فقط. لا يتضمن Backend أو تسجيل دخول أو بوابة دفع داخلية.",
-    license: "ترخيص واضح",
-    licenseText: "استخدمه لموقع واحد أو عميل واحد. تواصل معنا للحصول على ترخيص وكالة موسّع.",
-    delivery: "تسليم سريع",
-    deliveryText: "بعد تأكيد الدفع أرسل لك ملف ZIP عبر رابط Google Drive الخاص.",
-    support: "دعم مباشر",
-    supportText: "هل تحتاج مساعدة في التركيب أو التخصيص؟ تواصل مع codeify وسنجيبك بوضوح.",
-    ctaTitle: "تريد تركيبه أو تخصيصه؟",
-    ctaText: "يمكنني تعديل الألوان والمحتوى والأقسام أو ربط القالب بالـ Backend الخاص بك.",
-    whatsappMessage: "مرحبًا codeify، أريد شراء قالب Atelier لمتجر الأزياء.",
-    paymentNote: "بعد تأكيد الطلب أرسل لك ملف ZIP عبر Google Drive. هذا الزر يفتح محادثة الشراء عبر WhatsApp."
-  }
+  en: { eyebrow: "05 / digital products", title: "Ready-to-launch templates.", intro: "Professional, responsive products for founders and teams who want a strong starting point without rebuilding the basics.", catalog: "Project catalog", catalogIntro: "Compare the stack, included files and launch price before downloading.", included: "Included in this project", direct: "Download from Google Drive", folder: "Open the full Drive catalog", license: "Clear license", licenseText: "Use the template for one client or one website. Ask about an agency license.", delivery: "Fast delivery", deliveryText: "The project archive is available through a direct Drive link.", support: "Human support", supportText: "Need installation or customization? Send a WhatsApp message.", ctaTitle: "Need it installed or customized?", ctaText: "I can adapt the colors, content and sections or connect the template to your backend.", contact: "Contact codeify", whatsapp: "Hello codeify, I would like to ask about your digital templates." },
+  ar: { eyebrow: "05 / المنتجات الرقمية", title: "قوالب ومشاريع جاهزة للبيع.", intro: "مشاريع احترافية ومتجاوبة لأصحاب الأعمال والفرق الذين يريدون بداية قوية دون إعادة بناء التفاصيل من الصفر.", catalog: "كتالوج المشاريع", catalogIntro: "قارن التقنية والمحتوى والسعر قبل تحميل المشروع المناسب.", included: "ماذا يتضمن المشروع", direct: "تحميل من Google Drive", folder: "فتح كتالوج Drive الكامل", license: "ترخيص واضح", licenseText: "استخدم القالب لموقع واحد أو عميل واحد، وتواصل معنا لترخيص الوكالة.", delivery: "تسليم سريع", deliveryText: "ملف المشروع متاح عبر رابط Drive مباشر ومنظم.", support: "دعم بشري", supportText: "تحتاج تركيباً أو تخصيصاً؟ أرسل رسالة عبر WhatsApp.", ctaTitle: "تريد تركيب المشروع أو تخصيصه؟", ctaText: "يمكنني تعديل الألوان والمحتوى والأقسام أو ربط القالب بالـ Backend الخاص بك.", contact: "تواصل مع codeify", whatsapp: "مرحباً codeify، أريد الاستفسار عن قوالب المشاريع الرقمية." }
 };
 
-function FeatureIcon({ children }) {
-  return <span style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 10, background: "rgba(156, 242, 195, .12)", color: "#9cf2c3", flexShrink: 0 }}>{children}</span>;
+function ProductCard({ product, isArabic, text }) {
+  const title = product.title[isArabic ? "ar" : "en"];
+  const category = product.category[isArabic ? "ar" : "en"];
+  const description = product.description[isArabic ? "ar" : "en"];
+  const includes = product.includes[isArabic ? "ar" : "en"];
+  const badge = product.badge[isArabic ? "ar" : "en"];
+  return <article style={{ border: "1px solid rgba(156,242,195,.16)", borderRadius: 24, overflow: "hidden", background: "linear-gradient(145deg, rgba(19,28,31,.98), rgba(10,15,18,.96))", boxShadow: "0 24px 80px rgba(0,0,0,.18)" }}>
+    <div style={{ position: "relative", aspectRatio: "16/10", overflow: "hidden" }}><img src={product.image} alt={title} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 35%, rgba(8,13,15,.88) 100%)" }} /><span style={{ position: "absolute", top: 14, right: 14, borderRadius: 999, padding: "6px 10px", background: "#9cf2c3", color: "#0d1516", fontSize: 11, fontWeight: 800 }}>{badge}</span><span style={{ position: "absolute", bottom: 14, right: 16, color: "rgba(255,255,255,.82)", fontSize: 12 }}>{category}</span></div>
+    <div style={{ padding: 20 }}><div style={{ display: "flex", justifyContent: "space-between", gap: 14, alignItems: "start" }}><h3 style={{ margin: 0, fontSize: 22, lineHeight: 1.2 }}>{title}</h3><div style={{ textAlign: "end", whiteSpace: "nowrap" }}><del style={{ display: "block", color: "rgba(255,255,255,.42)", fontSize: 12 }}>{product.oldPrice}</del><strong style={{ color: "#9cf2c3", fontSize: 24 }}>{product.price}</strong></div></div><p style={{ color: "var(--muted,#9aa6a5)", lineHeight: 1.7, margin: "13px 0" }}>{description}</p><div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 15 }}>{product.tags.map((tag) => <span key={tag} style={{ border: "1px solid rgba(156,242,195,.2)", color: "#bcefd0", borderRadius: 999, padding: "5px 9px", fontSize: 11 }}>{tag}</span>)}</div><p style={{ color: "#9cf2c3", fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", margin: "0 0 9px" }}>{text.included}</p><ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", display: "grid", gap: 8 }}>{includes.map((item) => <li key={item} style={{ display: "flex", gap: 8, alignItems: "center", color: "rgba(255,255,255,.74)", fontSize: 13 }}><FaCheck style={{ color: "#9cf2c3", flexShrink: 0 }} />{item}</li>)}</ul><a className="button primary" href={product.drive} target="_blank" rel="noreferrer" style={{ width: "100%", justifyContent: "center" }}><FaDownload />{text.direct}</a></div>
+  </article>;
 }
 
 export default function DigitalProductsSection({ locale = "en" }) {
   const isArabic = locale === "ar";
   const text = isArabic ? copy.ar : copy.en;
-  const buyHref = "https://wa.me/201018539889?text=" + encodeURIComponent(text.whatsappMessage);
-  const emailHref = "mailto:mohamedmed33mil@mohamedabudeveloper.com?subject=" + encodeURIComponent(text.productTitle);
-  const cardStyle = { border: "1px solid rgba(156, 242, 195, .16)", borderRadius: 24, background: "linear-gradient(145deg, rgba(19, 28, 31, .98), rgba(10, 15, 18, .96))", boxShadow: "0 24px 80px rgba(0, 0, 0, .22)" };
-  const mockPanel = { border: "1px solid rgba(255,255,255,.11)", borderRadius: 18, background: "#11181d" };
-
+  const buyHref = "https://wa.me/201018539889?text=" + encodeURIComponent(text.whatsapp);
+  const emailHref = "mailto:mohamedmed33mil@mohamedabudeveloper.com?subject=" + encodeURIComponent(text.ctaTitle);
+  const trustCard = (Icon, title, description) => <article style={{ border: "1px solid rgba(156,242,195,.16)", borderRadius: 20, padding: 20, background: "rgba(19,28,31,.72)" }}><span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 10, background: "rgba(156,242,195,.12)", color: "#9cf2c3" }}><Icon /></span><h3 style={{ margin: "13px 0 6px", fontSize: 18 }}>{title}</h3><p style={{ color: "var(--muted,#9aa6a5)", lineHeight: 1.6, margin: 0, fontSize: 14 }}>{description}</p></article>;
   return <section id="downloads" className="section-block digital-products-section" dir={isArabic ? "rtl" : "ltr"}>
-    <div className="section-heading digital-products-heading">
-      <div>
-        <p className="eyebrow">{text.eyebrow}</p>
-        <h2>{text.title}</h2>
-      </div>
-      <p>{text.intro}</p>
-    </div>
-
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.22fr) minmax(280px, .78fr)", gap: 18, alignItems: "stretch" }}>
-      <article style={{ ...cardStyle, padding: 18 }}>
-        <div style={{ ...mockPanel, minHeight: 270, padding: 14, overflow: "hidden", background: "radial-gradient(circle at 82% 16%, rgba(156,242,195,.18), transparent 28%), #10171a" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 7, paddingBottom: 13, borderBottom: "1px solid rgba(255,255,255,.09)" }}>
-            <span style={{ width: 8, height: 8, borderRadius: 99, background: "#ff7b72" }} />
-            <span style={{ width: 8, height: 8, borderRadius: 99, background: "#f4c95d" }} />
-            <span style={{ width: 8, height: 8, borderRadius: 99, background: "#9cf2c3" }} />
-            <code style={{ marginInlineStart: 8, color: "rgba(255,255,255,.58)", fontSize: 11 }}>atelier / storefront</code>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "76px 1fr", gap: 14, paddingTop: 18 }}>
-            <div style={{ display: "grid", gap: 8, alignContent: "start" }}>
-              {["HOME", "SHOP", "STORY", "BAG"].map((item, index) => <span key={item} style={{ color: index === 0 ? "#9cf2c3" : "rgba(255,255,255,.38)", fontSize: 9, letterSpacing: ".14em" }}>{item}</span>)}
-            </div>
-            <div>
-              <p style={{ margin: 0, color: "#9cf2c3", fontSize: 10, letterSpacing: ".22em" }}>NEW SEASON / 2026</p>
-              <h3 style={{ margin: "10px 0 8px", maxWidth: 420, color: "#f5f7f2", fontSize: "clamp(28px, 5vw, 58px)", lineHeight: .93, letterSpacing: "-.06em" }}>Quiet form.<br /><span style={{ color: "#9cf2c3" }}>Strong presence.</span></h3>
-              <p style={{ margin: 0, maxWidth: 330, color: "rgba(255,255,255,.58)", fontSize: 12, lineHeight: 1.6 }}>A considered storefront system for modern fashion and lifestyle brands.</p>
-              <div style={{ display: "flex", gap: 8, marginTop: 17, flexWrap: "wrap" }}><span style={{ padding: "8px 11px", borderRadius: 99, background: "#9cf2c3", color: "#0d1516", fontSize: 10, fontWeight: 800 }}>EXPLORE SHOP</span><span style={{ padding: "8px 11px", borderRadius: 99, border: "1px solid rgba(255,255,255,.18)", color: "rgba(255,255,255,.7)", fontSize: 10 }}>VIEW EDITORIAL</span></div>
-            </div>
-          </div>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 18, alignItems: "start", marginTop: 22, flexWrap: "wrap" }}>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <p style={{ margin: 0, color: "#9cf2c3", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase" }}>{text.badge}</p>
-            <h3 style={{ margin: "8px 0 7px", fontSize: "clamp(23px, 3vw, 34px)", letterSpacing: "-.04em" }}>{text.productTitle}</h3>
-            <p style={{ margin: 0, color: "var(--muted, #9aa6a5)", lineHeight: 1.7 }}>{text.productDescription}</p>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>{text.tags.map((tag) => <span key={tag} style={{ border: "1px solid rgba(156,242,195,.2)", borderRadius: 99, padding: "6px 10px", color: "#bcefd0", fontSize: 11 }}>{tag}</span>)}</div>
-          </div>
-          <div style={{ display: "flex", gap: 9, flexWrap: "wrap", alignItems: "center" }}>
-            <a className="button primary" href={buyHref} target="_blank" rel="noreferrer">{text.buy} <FaWhatsapp /></a>
-            <a className="button ghost" href="#contact">{text.contact} <FaArrowUpRightFromSquare /></a>
-          </div>
-        </div>
-        <p style={{ margin: "16px 0 0", color: "var(--muted, #9aa6a5)", fontSize: 12, lineHeight: 1.6 }}>{text.paymentNote}</p>
-      </article>
-
-      <aside style={{ ...cardStyle, padding: 24, display: "flex", flexDirection: "column" }}>
-        <p className="eyebrow" style={{ marginBottom: 14 }}>{text.included}</p>
-        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 16 }}>
-          {text.items.map((item) => <li key={item} style={{ display: "flex", gap: 11, alignItems: "flex-start", color: "var(--text, #f1f4ef)", lineHeight: 1.55 }}><FeatureIcon><FaCheck /></FeatureIcon><span>{item}</span></li>)}
-        </ul>
-        <div style={{ marginTop: "auto", paddingTop: 22 }}><div style={{ height: 1, background: "rgba(255,255,255,.1)", marginBottom: 16 }} /><p style={{ margin: 0, color: "#e9c46a", fontSize: 12, lineHeight: 1.7 }}>{text.note}</p></div>
-      </aside>
-    </div>
-
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 14, marginTop: 14 }}>
-      {[[FaCode, text.license, text.licenseText], [FaArrowUpRightFromSquare, text.delivery, text.deliveryText], [FaWhatsapp, text.support, text.supportText]].map(([Icon, title, description]) => <article key={title} style={{ ...cardStyle, padding: 20 }}><FeatureIcon><Icon /></FeatureIcon><h3 style={{ margin: "15px 0 7px", fontSize: 18 }}>{title}</h3><p style={{ margin: 0, color: "var(--muted, #9aa6a5)", lineHeight: 1.65, fontSize: 14 }}>{description}</p></article>)}
-    </div>
-
-    <div style={{ ...cardStyle, marginTop: 14, padding: "24px 26px", display: "flex", gap: 20, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", background: "linear-gradient(100deg, rgba(156,242,195,.13), rgba(18,27,30,.98) 55%)" }}>
-      <div style={{ maxWidth: 650 }}><p className="eyebrow" style={{ marginBottom: 10 }}>codeify / setup</p><h3 style={{ margin: 0, fontSize: "clamp(23px, 4vw, 38px)", letterSpacing: "-.05em" }}>{text.ctaTitle}</h3><p style={{ margin: "9px 0 0", color: "var(--muted, #9aa6a5)", lineHeight: 1.65 }}>{text.ctaText}</p></div>
-      <a className="button ghost" href={emailHref}><FaEnvelope /> {isArabic ? "تواصل بالبريد" : "Email codeify"}</a>
-    </div>
+    <div className="section-heading digital-products-heading"><div><p className="eyebrow">{text.eyebrow}</p><h2>{text.title}</h2></div><p>{text.intro}</p></div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 14, marginBottom: 24 }}>{trustCard(FaCode, text.license, text.licenseText)}{trustCard(FaDownload, text.delivery, text.deliveryText)}{trustCard(FaWhatsapp, text.support, text.supportText)}</div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap", margin: "30px 0 16px" }}><div><p className="eyebrow">{text.catalog}</p><h3 style={{ margin: 0, fontSize: "clamp(22px,4vw,34px)" }}>{text.catalogIntro}</h3></div><a className="button ghost" href={driveFolder} target="_blank" rel="noreferrer">{text.folder}<FaArrowUpRightFromSquare /></a></div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 18 }}>{products.map((product) => <ProductCard key={product.key} product={product} isArabic={isArabic} text={text} />)}</div>
+    <div style={{ marginTop: 18, border: "1px solid rgba(156,242,195,.16)", borderRadius: 24, padding: "25px 28px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, flexWrap: "wrap", background: "linear-gradient(100deg, rgba(156,242,195,.13), rgba(18,27,30,.98) 55%)" }}><div><p className="eyebrow">codeify / setup</p><h3 style={{ margin: 0, fontSize: "clamp(22px,4vw,36px)" }}>{text.ctaTitle}</h3><p style={{ color: "var(--muted,#9aa6a5)", lineHeight: 1.65, margin: "8px 0 0" }}>{text.ctaText}</p></div><div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}><a className="button primary" href={buyHref} target="_blank" rel="noreferrer"><FaWhatsapp />{isArabic ? "تواصل عبر WhatsApp" : "Chat on WhatsApp"}</a><a className="button ghost" href={emailHref}><FaEnvelope />{text.contact}</a></div></div>
   </section>;
 }
