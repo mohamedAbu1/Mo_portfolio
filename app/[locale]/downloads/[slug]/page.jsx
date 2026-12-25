@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { FaArrowLeft, FaArrowUpRightFromSquare, FaCheck, FaCode, FaEnvelope, FaKey, FaLock, FaWhatsapp } from "react-icons/fa6";
 import ProjectGallery from "@/components/Portfolio/ProjectGallery";
-import PortfolioSiteFrame from "@/components/Portfolio/PortfolioSiteFrame";
+import PortfolioSiteFrame from "@/components/Portfolio/PortfolioSiteFrame.jsx/PortfolioSiteFrame.jsx";
 
 const products = {
   "haramain-next": { title: { en: "Haramain Journey — Next.js Frontend", ar: "Haramain Journey — واجهة Next.js" }, category: { en: "Next.js / React", ar: "Next.js / React" }, description: { en: "A premium RTL frontend for Umrah and Hajj agencies with packages, trip details, booking flow, guide pages and account screens ready for any backend.", ar: "واجهة RTL فاخرة لوكالات العمرة والحج تشمل الباقات وتفاصيل الرحلات والحجز ودليل الرحلة وحساب المستخدم، جاهزة للربط مع أي Backend." }, highlights: { en: "Designed for religious travel companies that need a polished booking experience before connecting their own API.", ar: "مصمم لشركات السفر الديني التي تريد تجربة حجز احترافية قبل ربط الـ API الخاص بها." }, includes: { en: ["Next.js source code", "Responsive RTL pages", "Package and trip details", "Booking flow UI", "API-ready structure", "Setup documentation"], ar: ["كود Next.js كامل", "صفحات RTL متجاوبة", "تفاصيل الباقات والرحلات", "واجهة مسار الحجز", "هيكل جاهز للـ API", "دليل تشغيل وتخصيص"] }, tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"], price: "$59", oldPrice: "$79", image: "/uploads/projects/basttet-travel/01-home-desktop-4k.jpg" },
